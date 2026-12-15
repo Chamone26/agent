@@ -47,13 +47,6 @@ def model(state: State) -> dict:
 
 # model = init_chat_model("ollama:qwen3.5:4b")
 
-# ---- Default Models -------------------------------------------------------
-# model = init_chat_model("openai:gpt-4.1-mini")
-
-# Use Anthropic by default
-# model = init_chat_model("anthropic:claude-haiku-4-5")
-
-
 # ---- Azure OpenAI ---------------------------------------------------------
 # from langchain_openai import AzureChatOpenAI
 # from azure.identity import InteractiveBrowserCredential
