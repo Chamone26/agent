@@ -16,16 +16,18 @@ Provider sections included (commented out by default):
   - Google Vertex (needs GOOGLE_APPLICATION_CREDENTIALS)
 """
 
-import ollama_agent
-import operator
-from typing import Annotated
-from typing_extensions import TypedDict
 # from dotenv import load_dotenv
 # load_dotenv(override=True)
 # from langchain.chat_models import init_chat_model
 
 
 # ---- Ollama Model -------------------------------------------------------
+from ollama import chat
+import operator
+from typing import Annotated
+from typing_extensions import TypedDict
+
+# MODEL = "qwen3.5:4b"
 MODEL = "llama3.2:3b"
 SYSTEM_PROMPT = "You are a helpful assistant"
 
@@ -34,11 +36,14 @@ class State(TypedDict):
 
 def model(state: State) -> dict:
     """Chama o LLM com o histórico e as tools disponíveis."""
-    response = ollama_agent.chat(
+    response = chat(
         model=MODEL,
         messages=[{"role": "system", "content": SYSTEM_PROMPT}, *state["messages"]],
     )
-    return {"messages": [response.message.model_dump(exclude_none=True)]}
+    msg = response["message"]
+    if not isinstance(msg, dict):
+        msg = msg.model_dump(exclude_none=True)
+    return {"messages": [msg]}
 
 # model = init_chat_model("ollama:qwen3.5:4b")
 
